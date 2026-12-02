@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor Stopwatch | نور</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+    <header>
+        <div class="logo">
+            <span>۞</span>
+            <div>
+                <h2>نُور</h2>
+                <small>NOOR STOPWATCH</small>
+            </div>
+        </div>
+
+        <div class="header-text">وقتك بذكر الله أجمل</div>
+    </header>
+
+    <section class="hero">
+        <span class="subtitle">YOUR MOMENT OF PEACE</span>
+        <h1>اجعل وقتك <span>نورًا</span></h1>
+        <p>ابدأ وقتك، واختر تلاوتك المفضلة، ودع السكينة ترافق كل لحظة.</p>
+    </section>
+
+    <main class="content">
+
+        <!-- Stopwatch -->
+        <section class="card stopwatch">
+
+            <div class="card-title">
+                <div>
+                    <small>STOPWATCH</small>
+                    <h2>ساعة الإيقاف</h2>
+                </div>
+                <span class="title-icon">◷</span>
+            </div>
+
+            <div class="timer-circle">
+                <div class="timer-inner">
+                    <span class="timer-label">الوقت المنقضي</span>
+                    <h1 id="timer">00:00:00</h1>
+                    <span id="status">جاهز للبدء</span>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="startBtn" class="start">▶ ابدأ</button>
+                <button id="pauseBtn" class="pause" disabled>Ⅱ إيقاف</button>
+                <button id="resetBtn" class="reset">↻ تصفير</button>
+            </div>
+
+            <div class="laps-header">
+                <span>سجل اللفات</span>
+                <button id="lapBtn" disabled>+ تسجيل لفة</button>
+            </div>
+
+            <div id="laps" class="laps">
+                <p>ستظهر اللفات هنا</p>
+            </div>
+
+        </section>
+
+        <!-- Quran -->
+        <section class="card quran">
+
+            <div class="card-title">
+                <div>
+                    <small>HOLY QURAN</small>
+                    <h2>رفيق التلاوة</h2>
+                </div>
+                <span class="title-icon">۞</span>
+            </div>
+
+            <div class="quran-art">
+                <div class="ornament">۞</div>
+                <h2>﷽</h2>
+                <p>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</p>
+            </div>
+
+            <div class="input-group">
+                <label>اختاري القارئ</label>
+                <select id="reciter">
+                    <option value="ar.alafasy">مشاري راشد العفاسي</option>
+                    <option value="ar.abdulbasit">عبد الباسط عبد الصمد</option>
+                    <option value="ar.husary">محمود خليل الحصري</option>
+                    <option value="ar.minshawi">محمد صديق المنشاوي</option>
+                    <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+                    <option value="ar.saoodshuraym">سعود الشريم</option>
+                    <option value="ar.ahmedajamy">أحمد العجمي</option>
+                    <option value="ar.muhammadayyoub">محمد أيوب</option>
+                    <option value="ar.muhammadjibreel">محمد جبريل</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>اختاري السورة</label>
+                <select id="surah"></select>
+            </div>
+
+            <div class="now-playing">
+                <div class="music-icon">♫</div>
+                <div class="track">
+                    <small>يتم الاستماع الآن</small>
+                    <strong id="surahName">سورة الفاتحة</strong>
+                    <span id="reciterName">مشاري راشد العفاسي</span>
+                </div>
+                <span id="audioStatus">متوقف</span>
+            </div>
+
+            <audio id="quranAudio"></audio>
+
+            <div class="audio-controls">
+                <button id="prevBtn" title="السورة السابقة">⏮</button>
+                <button id="playBtn" class="play-btn">▶</button>
+                <button id="nextBtn" title="السورة التالية">⏭</button>
+            </div>
+
+            <div class="volume">
+                <label for="volume">مستوى الصوت</label>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.75">
+                <span id="volumeValue">75%</span>
+            </div>
+
+            <p id="message" class="message"></p>
+
+            <div class="note">
+                عند تشغيل المؤقت ستبدأ التلاوة تلقائيًا.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        ۞ صُمم ليمنح لحظاتك هدوءًا ومعنى ۞
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
