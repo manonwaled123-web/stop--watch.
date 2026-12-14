@@ -1,4 +1,4 @@
-const CACHE_NAME = "noor-stopwatch-v1";
+const CACHE_NAME = "noor-stopwatch-v2-install-gate";
 const APP_FILES = [
   "./",
   "./index.html",

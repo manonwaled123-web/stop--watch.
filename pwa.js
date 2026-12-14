@@ -1,33 +1,44 @@
-// Register the service worker (required for installability and offline app shell).
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-      console.error("NOOR service worker registration failed:", error);
-    });
-  });
+function isInstalled() {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+           window.navigator.standalone === true;
 }
 
-// Show the install button only when the browser supports the install prompt.
-let deferredInstallPrompt = null;
-const installButton = document.getElementById("installBtn");
+function updateAppVisibility() {
+    document.body.classList.toggle("is-installed", isInstalled());
+}
 
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  if (installButton) installButton.hidden = false;
+updateAppVisibility();
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch(error => console.error("Service Worker:", error));
+    });
+}
+
+let deferredPrompt = null;
+const installButton = document.getElementById("gateInstallBtn");
+
+window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredPrompt = event;
 });
 
 if (installButton) {
-  installButton.addEventListener("click", async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    installButton.hidden = true;
-  });
+    installButton.addEventListener("click", async () => {
+        if (!deferredPrompt) {
+            alert("افتح قائمة المتصفح واختر Install app أو Add to Home Screen.");
+            return;
+        }
+
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+    });
 }
 
 window.addEventListener("appinstalled", () => {
-  if (installButton) installButton.hidden = true;
-  deferredInstallPrompt = null;
+    if (installButton) {
+        installButton.textContent = "تم التثبيت! افتحي التطبيق من الأيقونة.";
+    }
 });
