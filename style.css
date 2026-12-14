@@ -488,3 +488,18 @@ footer {
         font-size: 30px;
     }
 }
+
+/* PWA install button */
+.install-app {
+    border: 1px solid rgba(255,255,255,.35);
+    background: #d8b76a;
+    color: #123d32;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.install-app[hidden] { display: none; }
+.install-app:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

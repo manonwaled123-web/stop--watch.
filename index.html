@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noor Stopwatch | نور</title>
+    <meta name="theme-color" content="#0b3d32">
+    <meta name="description" content="NOOR STOPWATCH - ساعة إيقاف ترافق وقتك بتلاوة القرآن الكريم.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
 
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -21,6 +26,7 @@
         </div>
 
         <div class="header-text">وقتك بذكر الله أجمل</div>
+        <button id="installBtn" class="install-app" type="button" hidden>تثبيت التطبيق</button>
     </header>
 
     <section class="hero">
@@ -145,5 +151,6 @@
 </div>
 
 <script src="script.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>
